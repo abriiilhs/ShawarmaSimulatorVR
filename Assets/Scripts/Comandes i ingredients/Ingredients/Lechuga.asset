@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e9b6cdb6e2fd26419bc4daba08fe02a, type: 3}
   m_Name: Lechuga
   m_EditorClassIdentifier: Assembly-CSharp::Ingredient
-  displayName: 
+  displayName: Enciam
   icon: {fileID: 0}
-  type: 0
+  type: 2

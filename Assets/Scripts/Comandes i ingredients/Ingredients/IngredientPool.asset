@@ -12,4 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a630896841f254c47946ac9ab74c7b67, type: 3}
   m_Name: IngredientPool
   m_EditorClassIdentifier: Assembly-CSharp::IngredientPool
-  ingredients: []
+  ingredients:
+  - {fileID: 11400000, guid: b1316e81951e21543ad25fd664f2886f, type: 2}
+  - {fileID: 11400000, guid: cfcaba36968d8904290a619ff46414d8, type: 2}
+  - {fileID: 11400000, guid: 098bfdd6d4dc4034e863b336563702af, type: 2}
+  - {fileID: 11400000, guid: 15e5ab3e5b638be45aacb3842e912221, type: 2}
+  - {fileID: 11400000, guid: 53dafa3534c4df44a8c6da365097b4cc, type: 2}
