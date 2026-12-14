@@ -34,8 +34,6 @@ public class OrderGenerator : MonoBehaviour
     [Header("Cantidad de ingredientes por pedido")]
     public int minVerduras = 1;
     public int maxVerduras = 3;
-    public int minSalsas = 0;
-    public int maxSalsas = 2;
 
     public KebabOrder GenerateOrder()
     {
@@ -47,10 +45,8 @@ public class OrderGenerator : MonoBehaviour
 
         // Verduras y salsas en cantidad aleatoria (el máximo en Range es exclusivo en int)
         int numVerduras = Random.Range(minVerduras, maxVerduras + 1);
-        int numSalsas = Random.Range(minSalsas, maxSalsas + 1);
 
         order.ingredients.AddRange(pool.GetRandomMany(IngredientType.Verdura, numVerduras));
-        order.ingredients.AddRange(pool.GetRandomMany(IngredientType.Salsa, numSalsas));
 
         return order;
     }

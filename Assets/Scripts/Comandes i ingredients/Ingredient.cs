@@ -5,7 +5,6 @@ public enum IngredientType
     Pan,
     Carne,
     Verdura,
-    Salsa
 }
 
 // Crea un ingrediente desde: clic derecho en Project > Create > Kebab > Ingrediente
