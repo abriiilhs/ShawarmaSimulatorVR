@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: IngredientPool
   m_EditorClassIdentifier: Assembly-CSharp::IngredientPool
   ingredients:
-  - {fileID: 11400000, guid: b1316e81951e21543ad25fd664f2886f, type: 2}
-  - {fileID: 11400000, guid: cfcaba36968d8904290a619ff46414d8, type: 2}
-  - {fileID: 11400000, guid: 098bfdd6d4dc4034e863b336563702af, type: 2}
-  - {fileID: 11400000, guid: 15e5ab3e5b638be45aacb3842e912221, type: 2}
-  - {fileID: 11400000, guid: 53dafa3534c4df44a8c6da365097b4cc, type: 2}
+  - {fileID: 11400000, guid: 80c66bbc8b64a9e42a564c446799cae0, type: 2}
+  - {fileID: 11400000, guid: 1474ad73c9d1e2140bff87672846b3b7, type: 2}
+  - {fileID: 11400000, guid: eae9cea8cebe2be4e89f876604f8e0a1, type: 2}
+  - {fileID: 11400000, guid: 78f42dc2025427b4f8f1ee5a29fec533, type: 2}
+  - {fileID: 11400000, guid: 25facd3dd53046d4584192d377f5f41e, type: 2}

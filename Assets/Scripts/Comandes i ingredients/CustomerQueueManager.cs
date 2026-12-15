@@ -83,7 +83,7 @@ public class CustomerQueueManager : MonoBehaviour
     // Llama a esto desde tu script de montaje cuando el jugador entregue el kebab
     public bool DeliverToCurrent(List<Ingredient> builtKebab)
     {
-        return CurrentCustomer != null && CurrentCustomer.Deliver(builtKebab);
+        return CurrentCustomer != null && CurrentCustomer.ReceiveKebab(builtKebab);
     }
 
     void OnDrawGizmosSelected()

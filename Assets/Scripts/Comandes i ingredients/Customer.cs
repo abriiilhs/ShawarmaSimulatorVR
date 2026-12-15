@@ -18,9 +18,12 @@ public class Customer : MonoBehaviour
     public State state { get; private set; } = State.Queued;
     public KebabOrder order { get; private set; }
 
-    // Útiles para mostrar barras o textos de cuenta atrás en la UI
+    // Útiles para la UI (barras de tiempo, tics de "ya entregado", etc.)
     public float WaitTimeLeft { get; private set; }
     public float LeaveProgress { get; private set; }   // 0 -> 1
+    public bool KebabDelivered { get; private set; }
+    public bool FriesDelivered { get; private set; }
+    public bool DrinkDelivered { get; private set; }
 
     public event Action<Customer> Finished;
 
@@ -30,6 +33,7 @@ public class Customer : MonoBehaviour
     Vector3 queueTarget;
     Vector3 leaveStart;
     bool isFront;
+    bool orderCorrect = true;   // pasa a false si el kebab no coincide
     float timer;
 
     public void Init(OrderGenerator generator, CoinDispenser dispenser, Vector3 exitPosition)
@@ -90,22 +94,60 @@ public class Customer : MonoBehaviour
         state = State.Leaving;
     }
 
-    // Se llama cuando el jugador entrega el kebab. Devuelve true si el cliente lo ha aceptado.
-    public bool Deliver(List<Ingredient> builtKebab)
+    // Solo acepta entregas si ya ha pedido (parado o alejándose)
+    bool CanReceive
     {
-        // Solo acepta entregas si ya ha pedido (parado o alejándose)
-        if (state != State.Waiting && state != State.Leaving) return false;
+        get { return state == State.Waiting || state == State.Leaving; }
+    }
 
-        if (order.Matches(builtKebab))
+    // Entrega del kebab montado. Devuelve true si el cliente lo ha aceptado.
+    public bool ReceiveKebab(List<Ingredient> builtKebab)
+    {
+        if (!CanReceive || KebabDelivered) return false;
+
+        KebabDelivered = true;
+        if (!order.Matches(builtKebab)) orderCorrect = false;
+
+        CheckOrderComplete();
+        return true;
+    }
+
+    // Entrega de patatas o bebida. Devuelve false si no las había pedido o ya las tiene.
+    public bool ReceiveExtra(ExtraType type)
+    {
+        if (!CanReceive) return false;
+
+        if (type == ExtraType.Patatas)
+        {
+            if (!order.wantsFries || FriesDelivered) return false;
+            FriesDelivered = true;
+        }
+        else
+        {
+            if (!order.wantsDrink || DrinkDelivered) return false;
+            DrinkDelivered = true;
+        }
+
+        CheckOrderComplete();
+        return true;
+    }
+
+    // Cuando ya tiene todo lo que pidió, paga y se marcha
+    void CheckOrderComplete()
+    {
+        if (!KebabDelivered) return;
+        if (order.wantsFries && !FriesDelivered) return;
+        if (order.wantsDrink && !DrinkDelivered) return;
+
+        if (orderCorrect)
             dispenser.DispenseBig();
         else
             dispenser.DispenseSmall();
 
         Finish();
-        return true;
     }
 
-    // --- Entrega por contacto con el kebab_montado ---
+    // --- Entrega por contacto ---
     // Funciona en 3D y 2D, con colisión normal o con trigger.
     void OnCollisionEnter(Collision c) { TryReceive(c.gameObject); }
     void OnCollisionStay(Collision c) { TryReceive(c.gameObject); }
@@ -118,13 +160,19 @@ public class Customer : MonoBehaviour
 
     void TryReceive(GameObject other)
     {
+        // ¿Es el kebab montado (o uno de sus ingredientes unidos)?
         var kebab = other.GetComponentInParent<KebabMontado>();
-        if (kebab == null || kebab.Consumed) return;
+        if (kebab != null)
+        {
+            if (!kebab.Consumed && ReceiveKebab(kebab.GetIngredients()))
+                kebab.Consume();
+            return;
+        }
 
-        // Si el cliente aún no ha pedido (está en la cola), Deliver devuelve false
-        // y el kebab NO se consume: se entregará cuando el cliente esté listo.
-        if (Deliver(kebab.GetIngredients()))
-            kebab.Consume();
+        // ¿Son patatas o bebida?
+        var extra = other.GetComponentInParent<ExtraProduct>();
+        if (extra != null && !extra.Consumed && ReceiveExtra(extra.type))
+            extra.Consume();
     }
 
     void Finish()
